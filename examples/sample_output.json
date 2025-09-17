@@ -1,0 +1,33 @@
+{
+  "type": "event_recommendation",
+  "payload": {
+    "event_type": "team_building",
+    "target_audience": {
+      "departments": ["Engineering", "Marketing"],
+      "roles": ["attendee"]
+    },
+    "recommended_date": "2024-03-22",
+    "recommended_duration": 300,
+    "budget_estimate": 7500.00,
+    "venue_suggestions": ["Main Conference Hall", "Rooftop Terrace"],
+    "activity_suggestions": [
+      {
+        "name": "Modified Escape Room Challenge",
+        "description": "Team problem-solving activity",
+        "estimated_duration_minutes": 90
+      },
+      {
+        "name": "Innovation Workshop",
+        "description": "Collaborative brainstorming session",
+        "estimated_duration_minutes": 120
+      },
+      {
+        "name": "Team Lunch",
+        "description": "Catered team meal",
+        "estimated_duration_minutes": 60
+      }
+    ],
+    "expected_participation": 45,
+    "reference_event_id": 123
+  }
+}

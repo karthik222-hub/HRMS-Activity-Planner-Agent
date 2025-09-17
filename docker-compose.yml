@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: activity_planner
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/db/schemas.sql:/docker-entrypoint-initdb.d/init.sql
+
+  activity-planner:
+    build: .
+    depends_on:
+      - postgres
+    environment:
+      POSTGRES_URL: postgresql://user:password@postgres:5432/activity_planner
+    ports:
+      - "8000:8000"
+    command: python src/main.py server
+
+volumes:
+  postgres_data:
